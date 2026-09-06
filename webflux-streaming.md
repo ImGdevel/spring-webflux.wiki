@@ -30,3 +30,8 @@ Last-Event-ID를 수신해도 누락 이벤트가 자동 복구되지는 않는�
 두 구독자 중 한쪽을 늦추거나 끊어 영향 범위를 확인한다. 프록시를 통과한 첫 이벤트 지연과 종료 후 자원 수를 기록한다. mock 테스트만으로 네트워크 flush를 입증하지 않는다.
 
 근거: [SSE 표준](https://html.spec.whatwg.org/multipage/server-sent-events.html), [Reactor Sinks](https://projectreactor.io/docs/core/release/reference/coreFeatures/sinks.html).
+
+## 상세 문서
+
+- [Sinks와 방송 정책](reactor-sinks): 발행 결과·느린 구독자·이력
+- [취소와 자원 수명](reactor-cancellation): 종료 경로·cleanup·자원 소유권

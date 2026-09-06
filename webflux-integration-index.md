@@ -6,6 +6,7 @@
 | --- | --- |
 | [WebClient와 외부 API](webflux-webclient) | 상태 코드·body·timeout·재시도 |
 | [SSE와 연결 수명](webflux-streaming) | 느린 구독자·취소·재연결 |
+| [WebClient 연결 풀과 타임아웃](webclient-pool-timeouts) | 획득 대기·네트워크 timeout·포화 |
 
 ## 연결
 

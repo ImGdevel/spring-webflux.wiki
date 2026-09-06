@@ -21,3 +21,7 @@ onErrorContinue는 모든 연산에서 동일한 일반 예외 무시 설정이 
 관련: [WebClient와 외부 API](webflux-webclient), [Context와 추적 정보](reactor-context).
 
 근거: [오류 처리](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html), [Context](https://projectreactor.io/docs/core/release/reference/advancedFeatures/context.html).
+
+## 상세 문서
+
+- [취소와 자원 수명](reactor-cancellation): 종료 경로·cleanup·자원 소유권

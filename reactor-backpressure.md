@@ -18,3 +18,7 @@ request(n)은 더 받을 요소 수다. 중간 연산자가 요청량을 바꾸�
 초기 demand 0, 추가 요청, 취소를 구분해 검사한다. 실제 HTTP 수신 속도와의 관계는 [SSE와 연결 수명](webflux-streaming)에서 다룬다. 새 실행 결과는 포함하지 않는다.
 
 근거: [구독과 backpressure](https://projectreactor.io/docs/core/release/reference/subscribe-backpressure.html), [Reactor 핵심 기능](https://projectreactor.io/docs/core/release/reference/coreFeatures.html).
+
+## 상세 문서
+
+- [Sinks와 방송 정책](reactor-sinks): 발행 결과·느린 구독자·이력

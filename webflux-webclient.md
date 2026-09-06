@@ -31,3 +31,7 @@ Reactor timeout과 네트워크 timeout은 범위가 다르다. 하나의 값으
 제어 가능한 서버로 200·4xx·5xx, 느린 헤더·body, 연결 끊김을 재현한다. 요청 횟수로 retry 범위를 확인하고 취소 후 자원 반환은 실제 HTTP 실험에서 검사한다.
 
 근거: [retrieve](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html), [exchange](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-exchange.html), [구성](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html).
+
+## 상세 문서
+
+- [WebClient 연결 풀과 타임아웃](webclient-pool-timeouts): 획득 대기·네트워크 timeout·포화

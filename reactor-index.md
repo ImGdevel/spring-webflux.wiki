@@ -10,6 +10,8 @@
 | [스레드와 블로킹 경계](reactor-threading) | 실행 위치·스케줄러·동기 호출 |
 | [오류와 재시도](reactor-errors) | 오류 대체·재구독·자원 정리 |
 | [Context와 추적 정보](reactor-context) | 구독별 정보·동시 요청 분리 |
+| [Sinks와 방송 정책](reactor-sinks) | 발행 결과·느린 구독자·이력 |
+| [취소와 자원 수명](reactor-cancellation) | 종료 경로·cleanup·자원 소유권 |
 
 ## 연결
 
