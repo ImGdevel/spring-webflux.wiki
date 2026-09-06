@@ -4,7 +4,7 @@
 
 기준: 2026-09-06. 기존 개요를 반복하지 않고 별도 API·설정·실패 조건이 있는 주제를 추가한다. 문서 작성과 실행 검증의 완료 상태는 구분한다.
 
-## 이번 작성 문서
+## 기본 확장 문서
 
 | 문서 | 작성 내용 | 실행 상태 |
 | --- | --- | --- |
@@ -15,19 +15,35 @@
 | [Sinks와 방송 정책](reactor-sinks) | 종류별 수요·이력, 발행 실패, 느린 구독자 | 미실행 |
 | [취소와 자원 수명](reactor-cancellation) | 완료·오류·취소, cleanup, 공유 자원, 재시도 | 미실행 |
 
+## 추가 확장과 분리
+
+연결 풀·타임아웃과 DataBuffer·업로드의 기존 문서는 목차로 유지한다. 다음은 새로 작성한 본문과 섹션이다.
+
+| 문서 | 내용 | 실행 상태 |
+| --- | --- | --- |
+| [R2DBC와 데이터 접근](r2dbc-index) | 독립 섹션과 전체 목차 | 미실행 |
+| [R2DBC API와 SQL 실행](r2dbc-access) | 드라이버·바인딩·결과 | 미실행 |
+| [엔티티 매핑과 동시 수정](r2dbc-mapping) | 타입·식별자·낙관적 잠금 | 미실행 |
+| [리액티브 트랜잭션](r2dbc-transactions) | Context·취소·retry | 미실행 |
+| [DB와 외부 작업의 일관성](r2dbc-consistency) | 외부 부수효과·중복 요청 | 미실행 |
+| [데이터 접근 검증 시나리오](r2dbc-testing) | 실제 DB·롤백·동시성·자원 | 미실행 |
+| [DataBuffer 소유권과 메모리](webflux-databuffer) | retain·release·discard·진단 | 미실행 |
+| [Multipart 업로드와 저장 수명](webflux-multipart) | PartEvent·디스크·부분 파일 | 미실행 |
+| [Codec과 콘텐츠 협상](webflux-codecs) | reader·writer·형식·집계 | 미실행 |
+| [WebClient 연결 풀과 포화](webclient-connection-pool) | 연결 수·대기·수명·지표 | 미실행 |
+| [WebClient 타임아웃과 재시도 예산](webclient-timeout-budget) | 시간 범위·전체 예산·재시도 | 미실행 |
+| [SSE 재연결과 이벤트 이력](sse-reconnection) | id·이력·전환 경계·중복 | 미실행 |
+
 ## 다음 작성 후보
 
 아래는 아직 작성하지 않은 범위다. 문서가 생기기 전에는 빈 페이지 링크를 만들지 않는다.
 
 | 우선순위 | 주제 | 작성할 세부 내용 | 문서 형태 |
 | --- | --- | --- | --- |
-| 1 | R2DBC와 데이터 접근 | ConnectionFactory, DatabaseClient, mapping, 풀, 취소 | 데이터 접근 섹션 |
-| 1 | 리액티브 트랜잭션 | TransactionalOperator, Context, rollback, retry 경계 | 데이터 접근 하위 문서 |
 | 1 | Spring Security | SecurityWebFilterChain, 인증·인가, 오류, CSRF·CORS 경계 | 보안 섹션 |
 | 1 | 관측성과 추적 | Observation, metrics, Context·MDC, 낮은 카디널리티 | 운영 섹션 |
 | 2 | WebSocket | handshake, 송수신, session 수명, 메시지 크기 | 스트리밍 하위 문서 |
 | 2 | 외부 API 장애 격리 | retry·timeout·circuit breaker·bulkhead 역할과 조합 | 연동 하위 문서 |
-| 2 | Codec과 콘텐츠 협상 | JSON·NDJSON·SSE, media type, 집계 제한 | 서버 하위 문서 |
 | 2 | Hot/Cold 심화 | share·cache·replay·refCount, TTL, 구독 해제 | Reactor 하위 문서 |
 | 2 | 운영 종료와 자원 관리 | graceful shutdown, 진행 중 응답, 연결 풀 소유권 | 운영 하위 문서 |
 | 3 | Kotlin coroutine 연동 | suspend·Flow, 취소, Context, 트랜잭션 경계 | 독립 연동 문서 |
@@ -44,5 +60,6 @@
 | WebClient | 느린 서버, 풀 포화, 취소 | 요청 횟수·대기·연결 지표 |
 | 업로드 | 큰 파일, 다수 part, 전송 중단 | 메모리·임시 파일·해제 |
 | SSE | 재연결, Last-Event-ID, 느린 구독자 | 이벤트 누락·중복·연결 정리 |
+| R2DBC | 두 쓰기 실패, 부분 소비 취소, 같은 버전 수정 | 독립 조회·rollback·충돌·연결 반환 |
 
 검증 기준은 [테스트와 검증 범위](webflux-testing)를 따른다. 현재 표는 실습의 통과 기록이 아니다.

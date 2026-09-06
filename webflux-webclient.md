@@ -35,3 +35,9 @@ Reactor timeout과 네트워크 timeout은 범위가 다르다. 하나의 값으
 ## 상세 문서
 
 - [WebClient 연결 풀과 타임아웃](webclient-pool-timeouts): 획득 대기·네트워크 timeout·포화
+
+
+## 심화 연결
+
+- [WebClient 연결 풀과 포화](webclient-connection-pool): 연결 수·대기·수명·지표
+- [WebClient 타임아웃과 재시도 예산](webclient-timeout-budget): 시간 범위·전체 예산·재시도

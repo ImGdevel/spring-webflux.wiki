@@ -24,6 +24,9 @@
 - [함수형 라우팅과 Handler](webflux-functional-routing): 조건·순서·body·필터
 - [입력 검증과 오류 응답](webflux-validation-errors): validation·ProblemDetail·오류 계약
 - [DataBuffer와 파일 업로드](webflux-buffers-upload): 버퍼 소유권·multipart·취소
+- [DataBuffer 소유권과 메모리](webflux-databuffer): retain·release·discard·진단
+- [Multipart 업로드와 저장 수명](webflux-multipart): PartEvent·디스크·부분 파일
+- [Codec과 콘텐츠 협상](webflux-codecs): reader·writer·형식·집계
 
 ## 외부 연동과 스트리밍
 
@@ -31,6 +34,15 @@
 - [WebClient와 외부 API](webflux-webclient): 상태 코드·body·timeout·재시도
 - [SSE와 연결 수명](webflux-streaming): 느린 구독자·취소·재연결
 - [WebClient 연결 풀과 타임아웃](webclient-pool-timeouts): 획득 대기·네트워크 timeout·포화
+- [WebClient 연결 풀과 포화](webclient-connection-pool): 연결 수·대기·수명·지표
+- [WebClient 타임아웃과 재시도 예산](webclient-timeout-budget): 시간 범위·전체 예산·재시도
+- [SSE 재연결과 이벤트 이력](sse-reconnection): id·이력·전환 경계·중복
+- [R2DBC와 데이터 접근](r2dbc-index): 독립 섹션과 전체 목차
+- [R2DBC API와 SQL 실행](r2dbc-access): 드라이버·바인딩·결과
+- [엔티티 매핑과 동시 수정](r2dbc-mapping): 타입·식별자·낙관적 잠금
+- [리액티브 트랜잭션](r2dbc-transactions): Context·취소·retry
+- [DB와 외부 작업의 일관성](r2dbc-consistency): 외부 부수효과·중복 요청
+- [데이터 접근 검증 시나리오](r2dbc-testing): 실제 DB·롤백·동시성·자원
 
 ## 검증과 프로젝트
 

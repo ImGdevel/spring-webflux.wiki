@@ -8,14 +8,14 @@
 | --- | --- | --- |
 | [Reactor 기반](reactor-index) | 구독·연산자·수요·스레드·오류·Context | HTTP 상태 코드와 전송 설정은 별도 |
 | [WebFlux 서버](webflux-server-index) | 요청 수신·라우팅·필터·응답 | 외부 HTTP 호출은 연동 문서 |
-| [외부 연동과 스트리밍](webflux-integration-index) | WebClient·SSE와 연결 수명 | 연산자 일반 설명은 Reactor 참조 |
+| [외부 연동과 스트리밍](webflux-integration-index) | WebClient·SSE·R2DBC 하위 섹션 | 연산자 일반 설명은 Reactor 참조 |
 | [검증과 프로젝트](webflux-verification-index) | 테스트 계층·실행 증거·기존 노트 | 개념 본문을 중복 작성하지 않음 |
 
 ## 페이지 역할
 
 Home은 네 분류의 진입점이다. 전체 인덱스는 모든 문서와 범위를 나열하고 사이드바는 같은 분류 순서로 탐색한다. 분류 인덱스는 해당 영역의 목차이며 본문은 상위 분류를 링크한다.
 
-Publisher·연산자·수요 제어는 각각 독립 문서다. 오류 처리와 Context도 분리한다. 기존 reactor-core와 reactor-errors-context URL은 새 본문을 연결하는 목차로 유지한다.
+Publisher·연산자·수요 제어는 각각 독립 문서다. 오류 처리와 Context도 분리한다. 기존 reactor-core와 reactor-errors-context URL은 새 본문을 연결하는 목차로 유지한다. 연결 풀·타임아웃, DataBuffer·업로드도 각각 본문을 분리하고 기존 URL은 목차로 보존한다.
 
 ## 본문과 실습
 
@@ -31,4 +31,4 @@ Publisher·연산자·수요 제어는 각각 독립 문서다. 오류 처리와
 
 ## 확장 위치
 
-R2DBC·트랜잭션, Spring Security, WebSocket, Reactor Netty 운영은 아직 별도 본문을 작성하지 않았다. 내용을 조사·작성한 뒤 연동 또는 서버 영역의 독립 섹션으로 추가한다. 이번 구조 정리에서 해당 주제를 완료한 것으로 취급하지 않는다.
+[R2DBC 섹션](r2dbc-index)은 API·매핑·트랜잭션·일관성·검증으로 분리했다. Codec과 SSE 재연결도 별도 본문을 작성했다. Spring Security·WebSocket·관측성 및 운영 종료는 후속 범위다. 문서 작성 완료와 실제 실행 검증은 구분한다.

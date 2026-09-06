@@ -43,3 +43,8 @@ Controller 안에서 별도 subscribe로 작업을 분리하면 응답 취소와
 | SSE 연결 종료 | 생산 타이머·외부 호출·버퍼 잔존 |
 
 단위 테스트의 cancel 관찰과 실제 드라이버·HTTP 호출의 중단은 구분한다. 관련: [파일 업로드](webflux-buffers-upload), [WebClient 풀](webclient-pool-timeouts).
+
+
+## 심화 연결
+
+- [리액티브 트랜잭션](r2dbc-transactions): Context·취소·retry

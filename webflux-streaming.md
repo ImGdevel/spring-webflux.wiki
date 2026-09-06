@@ -35,3 +35,8 @@ Last-Event-ID를 수신해도 누락 이벤트가 자동 복구되지는 않는�
 
 - [Sinks와 방송 정책](reactor-sinks): 발행 결과·느린 구독자·이력
 - [취소와 자원 수명](reactor-cancellation): 종료 경로·cleanup·자원 소유권
+
+
+## 심화 연결
+
+- [SSE 재연결과 이벤트 이력](sse-reconnection): id·이력·전환 경계·중복
