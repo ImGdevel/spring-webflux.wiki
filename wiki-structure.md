@@ -9,7 +9,7 @@
 | [Reactor 기반](reactor-index) | 구독·연산자·수요·스레드·오류·Context | HTTP 상태 코드와 전송 설정은 별도 |
 | [WebFlux 서버](webflux-server-index) | 요청 수신·라우팅·필터·응답 | 외부 HTTP 호출은 연동 문서 |
 | [외부 연동과 스트리밍](webflux-integration-index) | WebClient·SSE·R2DBC 하위 섹션 | 연산자 일반 설명은 Reactor 참조 |
-| [검증과 프로젝트](webflux-verification-index) | 테스트 계층·실행 증거·기존 노트 | 개념 본문을 중복 작성하지 않음 |
+| [검증과 프로젝트](webflux-verification-index) | 테스트 계층·서비스 설계·운영 사례·기존 노트 | 개념 본문을 중복 작성하지 않음 |
 
 ## 페이지 역할
 
@@ -31,4 +31,8 @@ Publisher·연산자·수요 제어는 각각 독립 문서다. 오류 처리와
 
 ## 확장 위치
 
-[R2DBC 섹션](r2dbc-index)은 API·매핑·트랜잭션·일관성·검증으로 분리했다. Codec과 SSE 재연결도 별도 본문을 작성했다. Spring Security·WebSocket·관측성 및 운영 종료는 후속 범위다. 문서 작성 완료와 실제 실행 검증은 구분한다.
+[R2DBC 섹션](r2dbc-index)은 API·매핑·트랜잭션·일관성·검증으로 분리했다. Codec과 SSE 재연결도 별도 본문을 작성했다. [서비스 설계와 운영](service-design-index)은 엔지니어링 사례와 자체 설계 예를 분리해 다룬다. 배포 종료의 설계 문서는 작성했으나 플랫폼별 설정·실측은 미작성이다. Spring Security·WebSocket·관측성 API는 후속 범위다. 문서 작성 완료와 실제 실행 검증은 구분한다.
+
+## API 문서 밖의 근거
+
+엔지니어링 사례는 작성 주체와 출처를 표시한다. 참고 자료의 일반 원칙과 이 Wiki에서 구성한 상태 모델·수치·운영 절차를 구분한다. 사례를 근거로 프로젝트의 성능이나 전달 보장을 입증했다고 쓰지 않는다.

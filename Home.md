@@ -22,6 +22,7 @@
 ## 검증과 프로젝트
 
 - [검증과 프로젝트 목차](webflux-verification-index)
+- [서비스 설계와 운영](service-design-index)
 - [테스트와 검증 범위](webflux-testing)
 - [기존 학습 노트와 프로젝트](project-notes)
 

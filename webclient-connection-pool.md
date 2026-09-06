@@ -50,3 +50,9 @@ timeout 뒤 retry하면 새로운 호출이 생길 수 있다. 제한 없는 재
 연결 한도 이상의 요청, 대기 중 취소, 상대 유휴 종료, 애플리케이션 종료를 나눠 시험한다. 공유 pool의 소유자와 종료 시점은 명시한다.
 
 WebClient 연결 구성은 [공식 builder](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html), 시간 범위는 [타임아웃과 재시도 예산](webclient-timeout-budget)을 따른다.
+
+
+## 서비스 설계 연결
+
+- [워크로드와 용량 산정](service-capacity): 동시성·메모리·비용 단위
+- [과부하 수락과 격리](service-admission): 제한·대기·거절·공정성

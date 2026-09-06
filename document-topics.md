@@ -34,6 +34,10 @@
 | [WebClient 타임아웃과 재시도 예산](webclient-timeout-budget) | 시간 범위·전체 예산·재시도 | 미실행 |
 | [SSE 재연결과 이벤트 이력](sse-reconnection) | id·이력·전환 경계·중복 | 미실행 |
 
+## 라이브러리 밖의 서비스 설계
+
+[서비스 설계와 운영](service-design-index)에 용량·수락 정책·멱등 요청·장시간 작업·스트리밍 계약·배포·부하 실험·장애 대응을 작성했다. 추가 조사 후보 12개도 같은 목차에 정리했다. 외부 엔지니어링 사례와 자체 설계 예이며 실행 검증은 미진행이다.
+
 ## 다음 작성 후보
 
 아래는 아직 작성하지 않은 범위다. 문서가 생기기 전에는 빈 페이지 링크를 만들지 않는다.
@@ -45,7 +49,7 @@
 | 2 | WebSocket | handshake, 송수신, session 수명, 메시지 크기 | 스트리밍 하위 문서 |
 | 2 | 외부 API 장애 격리 | retry·timeout·circuit breaker·bulkhead 역할과 조합 | 연동 하위 문서 |
 | 2 | Hot/Cold 심화 | share·cache·replay·refCount, TTL, 구독 해제 | Reactor 하위 문서 |
-| 2 | 운영 종료와 자원 관리 | graceful shutdown, 진행 중 응답, 연결 풀 소유권 | 운영 하위 문서 |
+| 2 | 종료 설정과 실측 | 배포·drain 설계는 작성, 플랫폼별 설정과 검증은 미작성 | 운영 하위 문서 |
 | 3 | Kotlin coroutine 연동 | suspend·Flow, 취소, Context, 트랜잭션 경계 | 독립 연동 문서 |
 
 우선순위는 이 Wiki의 작성 순서다. 사용자의 서비스에 적용할 기술 추천이나 도입 완료 목록은 아니다. 새로운 라이브러리는 프로젝트 버전과 공식 문서를 조사한 뒤 작성한다.

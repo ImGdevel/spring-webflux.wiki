@@ -48,3 +48,9 @@ Controller 안에서 별도 subscribe로 작업을 분리하면 응답 취소와
 ## 심화 연결
 
 - [리액티브 트랜잭션](r2dbc-transactions): Context·취소·retry
+
+
+## 서비스 설계 연결
+
+- [장시간 작업과 비동기 API](service-long-jobs): 영속 접수·소유권·취소
+- [배포와 연결 종료](service-deployment): drain·재연결·버전 혼재

@@ -51,6 +51,15 @@
 - [기존 학습 노트와 프로젝트](project-notes): 기존 16개 노트·소스 기준
 - [문서 구조와 작성 기준](wiki-structure): 문서 역할·분리 기준·검증 표시
 - [추가 주제와 작성 범위](document-topics): 작성 문서·후속 후보·실습 목록
+- [서비스 설계와 운영](service-design-index): 실무 설계 목차·추가 조사 12개
+- [워크로드와 용량 산정](service-capacity): 동시성·메모리·비용 단위
+- [과부하 수락과 격리](service-admission): 제한·대기·거절·공정성
+- [중복 요청 상태 모델](service-idempotency): 키·원자성·결과 불명
+- [장시간 작업과 비동기 API](service-long-jobs): 영속 접수·소유권·취소
+- [스트리밍 업무 계약](service-stream-contract): 적용 확인·부분 결과·버전
+- [배포와 연결 종료](service-deployment): drain·재연결·버전 혼재
+- [부하 실험과 결과 해석](service-load-testing): 부하 모델·분포·회복
+- [장애 대응과 복구 기록](service-incident-runbook): 가설·완화·복구·후속
 
 ## 기존 진입 링크
 
