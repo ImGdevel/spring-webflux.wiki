@@ -26,6 +26,8 @@ Flux<List<Integer>> batches = Flux.range(1, 100)
 
 최종 구독자가 두 묶음을 요청하면 buffer 경계에서는 원소 20개에 대한 요청으로 바뀐다. 따라서 “한 번에 2개만 요청했다”는 설명에는 원소인지 묶음인지가 필요하다. 마지막 묶음은 원본 완료 시 10개보다 작을 수도 있다.
 
+위 코드는 흐름만 조립하므로 그 자체로 로그가 출력되지는 않는다. 두 묶음 요청을 관찰하려면 구독자가 초기 요청량을 2로 지정해야 한다. 단순 subscribe()는 무제한 수요를 요청하므로 같은 실험이 아니다. 원본이 100개인 이 예에서는 마지막 묶음도 10개이며, 부분 묶음은 원본 개수가 10의 배수가 아닐 때 비교한다.
+
 limitRate는 이 요청을 upstream에 더 작은 단위로 전달한다. 소비가 빠르면 작은 요청이 즉시 반복될 수 있어 시간당 처리량 상한은 생기지 않는다. 두 인자 형태에서 lowTide를 0으로 두면 엄격한 묶음 단위 요청을 사용한다. 이 설정 역시 호출 간 시간 간격을 만들지는 않는다. [요청량 변환](https://projectreactor.io/docs/core/release/reference/coreFeatures/simple-ways-to-create-a-flux-or-mono-and-subscribe-to-it.html).
 
 ## 동시 실행과 선요청

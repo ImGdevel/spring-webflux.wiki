@@ -26,7 +26,7 @@ Spring 5.3 이후 TransactionalOperator의 cancel 신호는 rollback으로 이�
 
 ## 오류 복구 위치의 차이
 
-아래는 경계를 비교하는 미실행 코드 조각이다. tx는 같은 ConnectionFactory를 관리하는 TransactionalOperator이고, writeA와 writeB는 구독 시 수행되는 DB 작업을 반환한다고 가정한다. fallback은 DB 작업이 없는 대체 결과다.
+아래는 경계를 비교하는 미실행 코드 조각이다. tx는 같은 ConnectionFactory를 관리하는 TransactionalOperator이고, 기존 외부 트랜잭션에 참여하지 않고 새 트랜잭션을 시작한다고 가정한다. writeA와 writeB는 구독 시 수행되는 DB 작업을 Mono<Void>로 반환한다. Mono.empty()는 대체 업무 값을 반환하지 않고 정상 완료 신호를 만든다.
 
 ```java
 // 오류를 트랜잭션 내부에서 완료로 바꾼다.
@@ -46,7 +46,7 @@ Mono<Void> recoveredOutside = tx.transactional(
 
 트랜잭션 안에서 값이 생성됐다는 사실과 트랜잭션 종료는 다르다. 특히 여러 값을 내는 흐름에서는 첫 값을 받았어도 이후 작업이나 commit이 실패할 수 있다. DB 값을 읽는 즉시 되돌릴 수 없는 외부 동작을 시작하면 rollback으로 이를 취소할 수 없다. [리액티브 값과 트랜잭션 완료](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/first-example.html).
 
-다음은 DB 쓰기의 완료를 기다린 뒤 응답을 구성하는 형태다. insertOrder와 insertAudit는 Mono<Void>를 반환하는 예시 작업이다.
+다음은 DB 쓰기의 완료를 기다린 뒤 응답을 구성하는 형태다. tx가 새 트랜잭션을 시작하고, 정상 경로에서 rollback-only를 설정하지 않는 경우를 가정한다. insertOrder와 insertAudit는 Mono<Void>를 반환하는 예시 작업이다.
 
 ```java
 Mono<Void> committed = tx.transactional(
@@ -56,6 +56,8 @@ Mono<String> response = committed.thenReturn("accepted");
 ```
 
 여기서 정상 응답 구성은 트랜잭션 Publisher의 완료 뒤에 있다. 그래도 commit 후 HTTP 응답이 유실될 수 있다. 클라이언트가 응답을 못 받았다는 이유로 DB rollback을 추론할 수 없으며, 재요청은 [중복 요청 계약](service-idempotency)으로 처리한다.
+
+기존 외부 트랜잭션에 참여하는 경우 내부 operator의 완료는 물리적 commit 완료가 아니다. 실제 확정은 외부 트랜잭션 경계에서 이루어진다. 위 committed라는 변수명이나 thenReturn 배치만으로 이 조건이 충족되지는 않는다. 응답을 확정하는 경계가 실제 트랜잭션 소유자와 일치하는지 확인한다. [트랜잭션 전파와 물리적 경계](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html).
 
 DB 결과를 스트리밍하면서 연결을 오래 열어 두면 트랜잭션과 DB 자원도 오래 유지될 수 있다. 페이지 단위 읽기나 트랜잭션 종료 후 전달을 선택하면 단일 스냅샷 보장·메모리 사용·최신성의 조건도 바뀐다. SSE 전체 수명을 하나의 쓰기 트랜잭션에 묶는 설계는 이 비용을 먼저 검토한다.
 
