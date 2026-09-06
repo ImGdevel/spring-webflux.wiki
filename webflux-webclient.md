@@ -1,6 +1,6 @@
 # WebClient와 외부 API
 
-상위 문서: [전체 인덱스](README)
+상위 문서: [외부 연동과 스트리밍](webflux-integration-index)
 
 ## 요청과 body
 

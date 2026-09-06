@@ -1,6 +1,6 @@
 # WebFlux와 MVC 선택
 
-상위 문서: [전체 인덱스](README)
+상위 문서: [WebFlux 서버](webflux-server-index)
 
 ## 실행 모델
 

@@ -1,6 +1,6 @@
 # 스레드와 블로킹 경계
 
-상위 문서: [전체 인덱스](README)
+상위 문서: [Reactor 기반](reactor-index)
 
 ## Event loop
 

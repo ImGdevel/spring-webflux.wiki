@@ -1,6 +1,6 @@
 # 테스트와 검증 범위
 
-상위 문서: [전체 인덱스](README)
+상위 문서: [검증과 프로젝트](webflux-verification-index)
 
 ## 검증 계층
 

@@ -1,6 +1,6 @@
 # SSE와 연결 수명
 
-상위 문서: [전체 인덱스](README)
+상위 문서: [외부 연동과 스트리밍](webflux-integration-index)
 
 ## 응답 계약
 
